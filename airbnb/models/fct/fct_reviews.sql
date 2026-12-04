@@ -3,13 +3,13 @@
             on_schema_change = 'fail' )    
 }}
 
-WITH src_reviews AS (
+WITH stg_reviews AS (
     SELECT *
-    FROM {{ ref('src_reviews') }}
+    FROM {{ ref('stg_reviews') }}
 )
 
 SELECT *
-FROM src_reviews
+FROM stg_reviews
 WHERE review_text IS NOT NULL
 
 {% if is_incremental() %}

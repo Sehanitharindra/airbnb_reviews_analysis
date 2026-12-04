@@ -4,9 +4,9 @@
   )
 }}
 
-WITH src_hosts AS (
+WITH stg_hosts AS (
   SELECT  *
-  FROM {{ ref('src_hosts') }}
+  FROM {{ ref('stg_hosts') }}
 )
 SELECT
   host_id,
@@ -15,4 +15,4 @@ SELECT
   created_at,
   updated_at
 FROM
-  src_hosts
+  stg_hosts
