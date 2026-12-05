@@ -71,6 +71,7 @@ Example models:
 - `dim_hosts_cleaned`
 - `dim_hosts_listings`
 - `dim_listing_w_hosts`
+- `dim_longholiday`
 
 ### Fact Models
 
@@ -82,7 +83,7 @@ Example table:
 
 ### Mart Models
 
-A mart model was created by combining listing reviews with information about whether the day before each review was a public holiday.
+A mart model, `mart_reviews_on_listings`, was created by combining `dim_longholiday` with `dim_listing_w_hosts` to identify whether the day before each review was a public holiday.
 
 **Business Value:**
 
@@ -106,3 +107,6 @@ All models and tests are validated using:
 
 ```bash
 dbt build
+
+
+
